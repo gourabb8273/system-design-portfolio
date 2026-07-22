@@ -5,6 +5,55 @@
 
 ---
 
+## Read-heavy — does that mean NoSQL?
+
+**Redirect is read-heavy (~100:1)**, but the **database is not the main read path** — **Redis** is. DB only serves cache misses and CRUD.
+
+```
+Resolution request → Redis (hot) → miss? → DB read replica
+Management request → DB primary (write)
+```
+
+So “read-heavy” here means **optimize reads with cache + replicas**, not automatically “pick NoSQL.”
+
+---
+
+## SQL vs NoSQL for URL shortening
+
+| | SQL (PostgreSQL) | NoSQL (DynamoDB, Cassandra, MongoDB) |
+|---|------------------|----------------------------------------|
+| **Lookup pattern** | Indexed `SELECT` by `(tenant_id, short_code)` | Natural key-value / partition key — very fast at huge scale |
+| **Read-heavy redirects** | Good **with Redis in front**; replica for miss path | Strong if DB **is** the read path (millions QPS, no cache) |
+| **Writes (CRUD)** | Strong — transactions, `UNIQUE`, updates | Weaker — conditional writes, no easy multi-row transactions |
+| **Multi-tenant** | Row-level `tenant_id` + constraints (FR-4) | Partition key design must encode tenant |
+| **Link list, expiry, analytics queries** | Easy — SQL, indexes, aggregations | Harder — denormalize or separate store |
+| **Read-after-write (NFR-5)** | Primary write → warm Redis | Eventually consistent unless careful |
+| **Scale reads** | Read replicas + connection pooling | Built-in horizontal partition / shard |
+| **Ideal 100K redirect/s** | Needs Redis + replicas (maybe shard later) | DynamoDB/Cassandra fits pure lookup at edge |
+
+### Who wins what?
+
+| Workload | Best fit | Why |
+|----------|----------|-----|
+| **Hot redirect lookup** | **Redis** (cache) | Sub-ms; absorbs 95%+ of reads — not SQL vs NoSQL debate |
+| **Cache miss lookup** | SQL or NoSQL both OK | Single-key read; indexed SQL is fast enough at project scale |
+| **Create / update / delete URL** | **SQL** | FR-1, FR-3, FR-4 — uniqueness, TTL, tenant isolation |
+| **List tenant links, analytics API** | **SQL** (or separate OLAP) | Range queries, aggregates |
+| **Billions of click events** | **Neither as primary OLTP** | Queue → ClickHouse / S3 / separate analytics DB (FR-5) |
+
+### Draft pick: PostgreSQL (SQL) + Redis
+
+| Layer | Tech | Role |
+|-------|------|------|
+| Cache | Redis | **Read-heavy redirect path** — primary for Resolution Service |
+| OLTP | PostgreSQL primary | Writes — URL Management Service |
+| Read | PostgreSQL replica | Resolution on cache miss only |
+| Analytics | Queue + separate store | Click events — not main `links` table |
+
+**Why not NoSQL-only for links?** Possible at ideal scale (DynamoDB keyed by `tenant_id + short_code`), but we also need CRUD, constraints, and tenant queries — SQL fits one store for **links + tenants**. NoSQL shines if we split: SQL for management, DynamoDB read model for resolution (more complexity — consider at ideal tier only).
+
+---
+
 ## What We Need the Database For
 
 | Data | Access pattern | Volume (project → ideal) |
@@ -20,7 +69,7 @@
 
 | # | Decision | Options to explore | ADR |
 |---|----------|-------------------|-----|
-| 1 | Primary store | PostgreSQL, DynamoDB, Cassandra, MySQL + sharding | — |
+| 1 | Primary store | **PostgreSQL (draft)** — see SQL vs NoSQL above; DynamoDB at ideal scale | — |
 | 2 | Tenant isolation model | Row-level `tenant_id`, schema-per-tenant, DB-per-tenant | — |
 | 3 | Short-code uniqueness | Composite unique `(tenant_id, short_code)` | — |
 | 4 | Sharding / partitioning key | `tenant_id`, `short_code` hash, time-based | — |

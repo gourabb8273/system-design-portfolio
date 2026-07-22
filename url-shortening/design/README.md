@@ -10,13 +10,14 @@ This folder is where we **plan, brainstorm, and record** the system design befor
 ## Design Workflow
 
 ```
-README.md (requirements)  →  design/*.md (explore & plan)  →  adr/NNN-*.md (decide)  →  solution/ (implement)
+README.md (requirements)  →  system-architecture.md (HLD)  →  user-journey.md (two paths)  →  design/*.md (detail)  →  adr/  →  solution/
 ```
 
 1. Read requirements and the decision map in [`../README.md`](../README.md).
-2. Work through topic docs below — list options, trade-offs, sketches.
-3. When a decision is made, write an ADR in `adr/` and link it from the topic doc and README decision tables.
-4. Final diagrams, APIs, and load-test results land in `solution/` *(future)*.
+2. **Choose overall architecture** in [`system-architecture.md`](./system-architecture.md) — DB, cache, queue, service layout.
+3. Work through topic docs below for deeper trade-offs on each layer.
+4. When a decision is made, write an ADR in `adr/` and link it from the topic doc, HLD, and README decision tables.
+5. Final diagrams, APIs, and load-test results land in `solution/` *(future)*.
 
 ---
 
@@ -24,6 +25,9 @@ README.md (requirements)  →  design/*.md (explore & plan)  →  adr/NNN-*.md (
 
 | Document | What to decide | Status |
 |----------|----------------|--------|
+| [**`system-architecture.md`**](./system-architecture.md) | **HLD — links to draw.io diagrams (conceptual + detailed)** | Planned |
+| [**`diagrams/`**](./diagrams/) | **draw.io files — HLD 1 (generic) · HLD 2 (Redis, PostgreSQL, …)** | Planned |
+| [**`user-journey.md`**](./user-journey.md) | **Two paths — tenant creates link · public redirect** | Planned |
 | [`database-design.md`](./database-design.md) | Store choice, schema, indexing, sharding, tenant isolation | Planned |
 | [`caching-strategy.md`](./caching-strategy.md) | Cache layers, TTL, invalidation, hot-key handling | Planned |
 | [`security-and-encryption.md`](./security-and-encryption.md) | TLS, secrets, encryption at rest, API auth | Planned |
@@ -45,13 +49,12 @@ See [`adr/README.md`](./adr/README.md) for the ADR template and how to add a new
 
 ## High-Level Areas Still to Sketch
 
-- [ ] System context diagram (actors, external systems)
-- [ ] Component diagram (redirect service, API service, cache, DB, queue)
-- [ ] Read path sequence (redirect flow)
-- [ ] Write path sequence (create link flow)
-- [ ] Data flow for analytics (async, non-blocking)
-- [ ] Capacity estimate (storage, QPS, cache size) vs project & ideal targets
-- [ ] Failure modes & degradation (cache miss storm, DB slow, queue backlog)
+Tracked in [`system-architecture.md`](./system-architecture.md):
+
+- [x] Architecture diagram
+- [ ] Key decisions filled in (FR/NFR → diagram)
+- [ ] Diagram updated with chosen stack names
+- [ ] ADRs for irreversible choices
 
 ---
 

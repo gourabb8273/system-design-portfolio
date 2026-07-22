@@ -118,7 +118,16 @@ Scale targets are split into two tiers: **project** (what we build and validate)
 
 ## Required Design Decisions
 
+Start with **[`design/system-architecture.md`](./design/system-architecture.md)** (HLD) to choose the overall stack — DB, cache, queue, service layout — then drill into topic docs for detail.
+
 Each requirement and open question maps to a **design topic doc** (explore options) and eventually an **ADR** (record the decision).
+
+### System architecture (HLD)
+
+| Topic | Design doc | ADR |
+|-------|------------|-----|
+| Overall HLD — draw.io diagrams (conceptual + detailed stack) | [`design/diagrams/`](./design/diagrams/) · [`design/system-architecture.md`](./design/system-architecture.md) | — |
+| User journeys — tenant path & public redirect path | [`design/user-journey.md`](./design/user-journey.md) | — |
 
 ### Requirements → Design docs
 
@@ -130,7 +139,7 @@ Each requirement and open question maps to a **design topic doc** (explore optio
 | FR-4 | Tenant isolation, namespace, config | [`design/database-design.md`](./design/database-design.md) · [`design/security-and-encryption.md`](./design/security-and-encryption.md) | — |
 | FR-5 | Async click capture, rollups, storage | [`design/analytics-pipeline.md`](./design/analytics-pipeline.md) | — |
 | FR-6 | API keys, OAuth, RBAC | [`design/security-and-encryption.md`](./design/security-and-encryption.md) · [`design/api-design.md`](./design/api-design.md) | — |
-| NFR-1 | Store choice, sharding, horizontal scale | [`design/database-design.md`](./design/database-design.md) · [`design/caching-strategy.md`](./design/caching-strategy.md) | — |
+| NFR-1 | Store choice, sharding, horizontal scale | [`design/system-architecture.md`](./design/system-architecture.md) · [`design/database-design.md`](./design/database-design.md) · [`design/caching-strategy.md`](./design/caching-strategy.md) | — |
 | NFR-2 | Cache layers, CDN, redirect hot path | [`design/caching-strategy.md`](./design/caching-strategy.md) | — |
 | NFR-3 | Cache fallback, replica strategy | [`design/caching-strategy.md`](./design/caching-strategy.md) · [`design/database-design.md`](./design/database-design.md) | — |
 | NFR-4 | Row-level isolation, cache key scoping | [`design/database-design.md`](./design/database-design.md) · [`design/security-and-encryption.md`](./design/security-and-encryption.md) | — |
@@ -151,7 +160,7 @@ Each requirement and open question maps to a **design topic doc** (explore optio
 | 6 | What k6/Locust profile simulates 100:1 read:write and hot-key skew? | [`design/caching-strategy.md`](./design/caching-strategy.md) · `solution/load-tests/` | — |
 | 7 | At what RPS does redirect path saturate — cache, DB, or app first? | [`design/caching-strategy.md`](./design/caching-strategy.md) · [`design/database-design.md`](./design/database-design.md) | — |
 | 8 | What encryption at rest — API keys only, or long URLs too? | [`design/security-and-encryption.md`](./design/security-and-encryption.md) | — |
-| 9 | Monolith vs separate redirect and API services? | [`design/api-design.md`](./design/api-design.md) | — |
+| 9 | Monolith vs separate URL Management & URL Resolution services? | [`design/system-architecture.md`](./design/system-architecture.md) · [`design/api-design.md`](./design/api-design.md) | — |
 
 When a decision is made, add an ADR in [`design/adr/`](./design/adr/) using [`000-adr-template.md`](./design/adr/000-adr-template.md) and update the **ADR** column above.
 
@@ -164,6 +173,11 @@ url-shortening/
 ├── README.md                          ← You are here — problem statement + decision map
 ├── design/
 │   ├── README.md                      ← Design workflow & topic index
+│   ├── system-architecture.md         ← HLD index (conceptual + detailed)
+│   ├── diagrams/                      ← draw.io diagrams (open in diagrams.net)
+│   │   ├── hld-01-conceptual.drawio
+│   │   └── hld-02-detailed.drawio
+│   ├── user-journey.md                ← Two paths (tenant · public)
 │   ├── database-design.md
 │   ├── caching-strategy.md
 │   ├── security-and-encryption.md
@@ -181,10 +195,11 @@ url-shortening/
 ## Design Workflow
 
 ```
-README (requirements)  →  design/*.md (explore)  →  design/adr/NNN-*.md (decide)  →  solution/ (build & test)
+README (requirements)  →  design/system-architecture.md (HLD)  →  design/*.md (detail)  →  design/adr/ (decide)  →  solution/ (build & test)
 ```
 
 1. Start here for full requirements and the decision map.
-2. Open the linked design doc for each topic — list options and trade-offs.
-3. Record the final choice as an ADR; link it back in the tables above.
-4. Implement and load-test; store artifacts under `solution/`.
+2. Open **`design/system-architecture.md`** — pick DB, cache, queue, and service layout.
+3. Drill into linked topic docs for each layer.
+4. Record final choices as ADRs; link them back in the tables above.
+5. Implement and load-test; store artifacts under `solution/`.

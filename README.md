@@ -28,8 +28,8 @@ system-design-portfolio/
 ## How to Use This Portfolio
 
 1. **Start at the root README** to find the problem you want to explore.
-2. **Open the problem folder README** — full problem statement, NFRs, and design-decision map.
-3. **Follow links in the decision map** to `design/` topic docs and ADRs for each requirement/question.
+2. **Open [`design/system-architecture.md`](./url-shortening/design/system-architecture.md)** — HLD and stack choices (DB, cache, queue).
+3. **Follow links in the decision map** to other `design/` topic docs and ADRs.
 4. **Add solution artifacts** (API specs, diagrams, k6 scripts) in `solution/` as implementation progresses.
 
 ---

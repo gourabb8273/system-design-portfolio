@@ -1,0 +1,117 @@
+<mxfile host="app.diagrams.net" modified="2026-07-23T00:00:00.000Z" agent="system-design-portfolio" version="22.1.0" type="device">
+  <diagram id="hld-detailed" name="HLD 2 - Detailed">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="hdr-bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1a365d;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1520" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr-title" value="Multi-Tenant URL Shortening — Technology Architecture" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#FFFFFF;fontSize=20;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="56" y="30" width="680" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="hdr-sub" value="Draft stack · duplicate reused components (same) per path" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#CBD5E0;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="56" y="56" width="400" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pathA" value="Path A — URL Management" style="swimlane;whiteSpace=wrap;html=1;fillColor=#F0FFF4;strokeColor=#38A169;strokeWidth=2;fontStyle=1;fontSize=12;fontFamily=Helvetica;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="700" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="tenant" value="Tenant Apps / SDK&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;long URL, API key&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#38A169;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="pathA">
+          <mxGeometry x="220" y="36" width="260" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="dns-a" value="Route 53 &lt;font style=&quot;font-size:9px&quot;&gt;(same)&lt;/font&gt;&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;domain → IP&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF4FF;strokeColor=#3182CE;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="pathA">
+          <mxGeometry x="230" y="100" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="gw" value="API Gateway / Kong&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;auth, TLS, rate limit&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D69E2E;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="pathA">
+          <mxGeometry x="220" y="160" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="lb-a" value="Application Load Balancer&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;mgmt target group&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D69E2E;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="pathA">
+          <mxGeometry x="220" y="220" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ums" value="URL Management Service&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;create · delete · list links&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#38A169;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="pathA">
+          <mxGeometry x="200" y="280" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dataA" value="Data — Management (Path A)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#DD6B20;strokeWidth=2;fontStyle=1;fontSize=11;fontFamily=Helvetica;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="60" y="490" width="700" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="pg-p" value="PostgreSQL Primary&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;links, tenants&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#DD6B20;strokeWidth=2;fontSize=10;fontFamily=Helvetica;" vertex="1" parent="dataA">
+          <mxGeometry x="120" y="44" width="150" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="redis-a" value="Redis &lt;font style=&quot;font-size:8px&quot;&gt;(same)&lt;/font&gt;&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;tenant:code→URL&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFF5F5;strokeColor=#E53E3E;strokeWidth=2;fontSize=10;fontFamily=Helvetica;" vertex="1" parent="dataA">
+          <mxGeometry x="420" y="44" width="150" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pathB" value="Path B — URL Resolution" style="swimlane;whiteSpace=wrap;html=1;fillColor=#EBF8FF;strokeColor=#3182CE;strokeWidth=2;fontStyle=1;fontSize=12;fontFamily=Helvetica;startSize=28;" vertex="1" parent="1">
+          <mxGeometry x="840" y="100" width="700" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="public" value="Public Browsers&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;GET short URL&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3182CE;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="pathB">
+          <mxGeometry x="220" y="36" width="260" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="dns-b" value="Route 53 &lt;font style=&quot;font-size:9px&quot;&gt;(same)&lt;/font&gt;&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;domain → IP&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF4FF;strokeColor=#3182CE;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="pathB">
+          <mxGeometry x="230" y="100" width="240" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="no-gw" value="— no API Gateway —&#xa;&lt;font style=&quot;font-size:9px;color:#888&quot;&gt;public redirect · no API key&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F7FAFC;strokeColor=#CBD5E0;strokeWidth=1;fontSize=10;fontColor=#718096;fontStyle=2;fontFamily=Helvetica;dashed=1;" vertex="1" parent="pathB">
+          <mxGeometry x="500" y="156" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="cdn" value="CloudFront / CDN&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;edge 302 cache&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#805AD5;strokeWidth=2;fontSize=11;fontFamily=Helvetica;dashed=1;" vertex="1" parent="pathB">
+          <mxGeometry x="220" y="160" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="lb-b" value="Application Load Balancer&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;resolution target group&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D69E2E;strokeWidth=2;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="pathB">
+          <mxGeometry x="220" y="220" width="260" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="urs" value="URL Resolution Service&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;decode code only · GET /{code}→302&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3182CE;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="pathB">
+          <mxGeometry x="200" y="280" width="300" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dataB" value="Data — Resolution (Path B)" style="swimlane;whiteSpace=wrap;html=1;fillColor=#FFFAF0;strokeColor=#DD6B20;strokeWidth=2;fontStyle=1;fontSize=11;fontFamily=Helvetica;startSize=26;" vertex="1" parent="1">
+          <mxGeometry x="840" y="490" width="700" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="redis-b" value="Redis &lt;font style=&quot;font-size:8px&quot;&gt;(same)&lt;/font&gt;&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;tenant:code→URL&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFF5F5;strokeColor=#E53E3E;strokeWidth=2;fontSize=10;fontFamily=Helvetica;" vertex="1" parent="dataB">
+          <mxGeometry x="40" y="44" width="130" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="pg-r" value="PostgreSQL&#xa;Read Replica&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;links SELECT&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#FFFFFF;strokeColor=#DD6B20;strokeWidth=2;fontSize=10;fontFamily=Helvetica;" vertex="1" parent="dataB">
+          <mxGeometry x="200" y="40" width="130" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="mq" value="Redis Streams&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;click events&lt;/font&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#FFFFFF;strokeColor=#718096;strokeWidth=2;fontSize=10;fontFamily=Helvetica;" vertex="1" parent="dataB">
+          <mxGeometry x="360" y="48" width="120" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="Analytics Worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#718096;strokeWidth=2;fontSize=9;fontFamily=Helvetica;" vertex="1" parent="dataB">
+          <mxGeometry x="500" y="52" width="90" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="pg-a" value="PostgreSQL&#xa;click_events&#xa;&lt;font style=&quot;font-size:9px;color:#555&quot;&gt;aggregates&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=11;fillColor=#FFFFFF;strokeColor=#718096;strokeWidth=2;fontSize=9;fontFamily=Helvetica;" vertex="1" parent="dataB">
+          <mxGeometry x="610" y="44" width="120" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" style="edgeStyle=none;html=1;strokeColor=#718096;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="dataB" source="mq" target="worker"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="w2" style="edgeStyle=none;html=1;strokeColor=#718096;strokeWidth=2;endArrow=classic;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="dataB" source="worker" target="pg-a"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="repl-note" value="PostgreSQL Primary → replicates → Read Replica" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#DD6B20;fontStyle=2;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="660" y="548" width="240" height="16" as="geometry" />
+        </mxCell>
+
+        <!-- Path A -->
+        <mxCell id="a1" style="edgeStyle=none;strokeColor=#38A169;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="tenant" target="dns-a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a2" style="edgeStyle=none;strokeColor=#38A169;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dns-a" target="gw"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a3" style="edgeStyle=none;strokeColor=#38A169;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="gw" target="lb-a"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a4" style="edgeStyle=none;strokeColor=#38A169;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="lb-a" target="ums"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a5" style="edgeStyle=none;strokeColor=#38A169;strokeWidth=2;endArrow=block;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ums" target="pg-p"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="a6" style="edgeStyle=none;strokeColor=#E53E3E;strokeWidth=2;endArrow=block;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ums" target="redis-a"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Path B -->
+        <mxCell id="b1" style="edgeStyle=none;strokeColor=#3182CE;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="public" target="dns-b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b2" style="edgeStyle=none;strokeColor=#3182CE;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dns-b" target="cdn"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b3" style="edgeStyle=none;strokeColor=#3182CE;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cdn" target="lb-b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b4" style="edgeStyle=none;strokeColor=#3182CE;strokeWidth=2;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="lb-b" target="urs"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b5" style="edgeStyle=none;strokeColor=#E53E3E;strokeWidth=2;endArrow=block;exitX=0.15;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="urs" target="redis-b"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b6" style="edgeStyle=none;strokeColor=#DD6B20;strokeWidth=2;endArrow=block;exitX=0.35;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="urs" target="pg-r"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="b7" style="edgeStyle=none;strokeColor=#718096;strokeWidth=2;endArrow=block;dashed=1;exitX=0.65;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="urs" target="mq"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <mxCell id="legend" value="&lt;b&gt;Path B skips API Gateway&lt;/b&gt; — anonymous browser GET on short domain; tenant auth only on Path A (api.domain.com)&lt;br&gt;&lt;b&gt;UMS&lt;/b&gt; create · delete · list links &amp;nbsp;|&amp;nbsp; &lt;b&gt;URS&lt;/b&gt; decode short code only → HTTP 302" style="text;html=1;strokeColor=#E2E8F0;fillColor=#F7FAFC;align=left;verticalAlign=top;spacing=6;fontSize=10;fontFamily=Helvetica;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="660" width="1480" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
